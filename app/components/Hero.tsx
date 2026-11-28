@@ -3,7 +3,7 @@
 import { motion, type Variants, type Transition } from "framer-motion";
 import Image from "next/image";
 
-// ✅ Typed fadeInUp function for Framer Motion
+
 const fadeInUp = (delay = 0): Variants => ({
   hidden: { opacity: 0, y: 30 },
   show: {
@@ -11,7 +11,7 @@ const fadeInUp = (delay = 0): Variants => ({
     y: 0,
     transition: {
       duration: 0.7,
-      ease: "easeOut" , // Type-safe fix
+      ease: "easeOut" as Transition["ease"], 
       delay,
     },
   },
@@ -26,7 +26,10 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{
+            duration: 0.8,
+            ease: "easeOut" as Transition["ease"], 
+          }}
           className="flex justify-center"
         >
           <Image
@@ -42,7 +45,11 @@ export default function Hero() {
         <motion.div
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+          transition={{
+            duration: 0.8,
+            ease: "easeOut" as Transition["ease"], 
+            delay: 0.2,
+          }}
         >
           <motion.h1
             variants={fadeInUp(0.3)}
