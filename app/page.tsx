@@ -1,15 +1,19 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, Variants, Transition } from "framer-motion";
 import Image from "next/image";
 import profilePic from "@/public/swetha..jpg";
 
-const fadeInUp = (delay = 0) => ({
+const fadeInUp = (delay = 0): Variants => ({
   hidden: { opacity: 0, y: 30 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, ease: "easeOut", delay },
+    transition: {
+      duration: 0.7,
+      ease: "easeOut" as Transition["ease"], 
+      delay,
+    },
   },
 });
 
@@ -21,7 +25,7 @@ export default function HomePage() {
         <motion.div
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.8, ease: "easeOut" as Transition["ease"] }}
           className="flex-shrink-0 flex justify-center md:justify-start w-full md:w-auto"
         >
           <Image
@@ -38,7 +42,11 @@ export default function HomePage() {
         <motion.div
           initial={{ opacity: 0, x: 50 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+          transition={{
+            duration: 0.8,
+            ease: "easeOut" as Transition["ease"],
+            delay: 0.2,
+          }}
           className="text-center md:text-left flex flex-col justify-center"
         >
           <motion.p

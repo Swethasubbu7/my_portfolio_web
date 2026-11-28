@@ -35,6 +35,7 @@ export default function Contact() {
             >
               <label className="block text-lg font-medium text-gray-700 mb-2">
                 Name
+                
               </label>
               <input
                 type="text"
