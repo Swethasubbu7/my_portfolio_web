@@ -2,14 +2,10 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
-    domains: [
-      "cdn-icons-png.flaticon.com",
-      "cdn.jsdelivr.net",
-      "cdn.worldvectorlogo.com",
+    remotePatterns: [
+      { protocol: "https", hostname: "cdn.jsdelivr.net" },
+      { protocol: "https", hostname: "cdn.worldvectorlogo.com" },
     ],
-  },
-  eslint: {
-    ignoreDuringBuilds: true, // ✅ Ignore ESLint errors when building
   },
 };
 
